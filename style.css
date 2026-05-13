@@ -1,0 +1,367 @@
+/* ── Design tokens ── */
+:root {
+  --bg: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+  --card-bg: #ffffff;
+  --card-shadow: 0 20px 60px -10px rgba(79, 70, 229, 0.18), 0 4px 16px -4px rgba(0,0,0,0.08);
+  --text: #374151;
+  --text-muted: #9ca3af;
+  --text-done: #d1d5db;
+  --border: #e5e7eb;
+  --item-hover: #f9fafb;
+  --check-border: #d1d5db;
+  --check-done: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+  --del-color: #d1d5db;
+  --del-hover: #ef4444;
+  --filter-active-color: #4f46e5;
+  --filter-active-border: #4f46e5;
+  --title: #1e1b4b;
+  --hint: #a5b4fc;
+  --footer-bg: #f9fafb;
+  --toggle-bg: rgba(255,255,255,0.6);
+  --toggle-hover: rgba(255,255,255,0.9);
+  --empty-color: #d1d5db;
+  --input-focus: #4f46e5;
+}
+
+[data-theme="dark"] {
+  --bg: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
+  --card-bg: #1e2433;
+  --card-shadow: 0 20px 60px -10px rgba(0,0,0,0.5), 0 4px 16px -4px rgba(0,0,0,0.3);
+  --text: #e2e8f0;
+  --text-muted: #64748b;
+  --text-done: #475569;
+  --border: #2d3748;
+  --item-hover: rgba(45, 55, 72, 0.5);
+  --check-border: #4a5568;
+  --del-color: #4a5568;
+  --del-hover: #fc8181;
+  --filter-active-color: #818cf8;
+  --filter-active-border: #818cf8;
+  --title: #e0e7ff;
+  --hint: #4338ca;
+  --footer-bg: rgba(15, 23, 42, 0.6);
+  --toggle-bg: rgba(30, 27, 75, 0.6);
+  --toggle-hover: rgba(30, 27, 75, 0.9);
+  --empty-color: #374151;
+  --input-focus: #818cf8;
+}
+
+/* ── Reset & base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+  background: var(--bg);
+  min-height: 100vh;
+  color: var(--text);
+  transition: background 0.4s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Layout ── */
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 16px 80px;
+  min-height: 100vh;
+}
+
+/* ── Header ── */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 520px;
+  margin-bottom: 28px;
+}
+
+.title {
+  font-size: 2.75rem;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  color: var(--title);
+  transition: color 0.3s;
+}
+
+.theme-toggle {
+  background: var(--toggle-bg);
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--title);
+  transition: background 0.2s, transform 0.2s, color 0.3s;
+  backdrop-filter: blur(8px);
+}
+
+.theme-toggle:hover {
+  background: var(--toggle-hover);
+  transform: rotate(15deg) scale(1.08);
+}
+
+/* ── Card ── */
+.card {
+  width: 100%;
+  max-width: 520px;
+  background: var(--card-bg);
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+/* ── Input row ── */
+.input-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border);
+  transition: border-color 0.3s;
+}
+
+.toggle-all-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  transition: color 0.2s, transform 0.2s;
+  flex-shrink: 0;
+}
+
+.toggle-all-btn:hover { color: var(--text); }
+.toggle-all-btn.all-done { color: var(--input-focus); }
+
+.todo-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  color: var(--text);
+  font-family: inherit;
+  caret-color: var(--input-focus);
+  transition: color 0.3s;
+}
+
+.todo-input::placeholder { color: var(--text-muted); }
+
+/* ── Todo list ── */
+.todo-list {
+  list-style: none;
+  min-height: 0;
+}
+
+/* ── Todo item ── */
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s, border-color 0.3s;
+  cursor: default;
+}
+
+.todo-item:hover { background: var(--item-hover); }
+
+.todo-item:last-child { border-bottom: none; }
+
+/* Checkbox */
+.checkbox {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--check-border);
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: border-color 0.2s, background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.checkbox:hover {
+  border-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+  transform: scale(1.08);
+}
+
+.todo-item.completed .checkbox {
+  background: var(--check-done);
+  border-color: transparent;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+}
+
+/* Text */
+.todo-text {
+  flex: 1;
+  font-size: 0.975rem;
+  line-height: 1.5;
+  word-break: break-word;
+  color: var(--text);
+  cursor: text;
+  transition: color 0.2s;
+  user-select: none;
+}
+
+.todo-item.completed .todo-text {
+  color: var(--text-done);
+  text-decoration: line-through;
+  text-decoration-color: var(--text-done);
+}
+
+/* Edit input */
+.edit-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--input-focus);
+  outline: none;
+  font-size: 0.975rem;
+  color: var(--text);
+  font-family: inherit;
+  padding: 0 0 2px;
+  caret-color: var(--input-focus);
+}
+
+/* Delete button */
+.delete-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--del-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  opacity: 0;
+  transition: opacity 0.15s, color 0.15s, background 0.15s;
+  flex-shrink: 0;
+}
+
+.todo-item:hover .delete-btn { opacity: 1; }
+.delete-btn:hover {
+  color: var(--del-hover);
+  background: rgba(239, 68, 68, 0.08);
+}
+
+/* ── Empty state ── */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 48px 20px;
+  color: var(--empty-color);
+  font-size: 0.875rem;
+  transition: color 0.3s;
+}
+
+.empty-state svg { opacity: 0.5; }
+
+/* ── Footer ── */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  background: var(--footer-bg);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+  gap: 8px;
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.count { flex-shrink: 0; }
+
+.filters {
+  display: flex;
+  gap: 4px;
+}
+
+.filter-btn {
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  padding: 3px 8px;
+  font-family: inherit;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.filter-btn:hover { color: var(--text); }
+
+.filter-btn.active {
+  color: var(--filter-active-color);
+  border-color: var(--filter-active-border);
+}
+
+.clear-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-family: inherit;
+  transition: color 0.15s;
+  flex-shrink: 0;
+}
+
+.clear-btn:hover { color: var(--del-hover); }
+
+/* ── Hint ── */
+.hint {
+  margin-top: 28px;
+  font-size: 0.78rem;
+  color: var(--hint);
+  text-align: center;
+  transition: color 0.3s;
+  line-height: 1.6;
+}
+
+/* ── Animations ── */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.todo-item {
+  animation: slideIn 0.2s ease;
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; transform: scaleY(1); }
+  to   { opacity: 0; transform: scaleY(0.8); }
+}
+
+/* ── Scrollbar ── */
+.todo-list::-webkit-scrollbar { width: 6px; }
+.todo-list::-webkit-scrollbar-track { background: transparent; }
+.todo-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* ── Responsive ── */
+@media (max-width: 560px) {
+  .app { padding: 32px 12px 60px; }
+  .title { font-size: 2rem; }
+  .footer { font-size: 0.75rem; }
+}
